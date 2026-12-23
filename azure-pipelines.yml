@@ -1,0 +1,24 @@
+
+trigger:
+- main
+
+pool:
+  vmImage: 'windows-latest'
+
+steps:
+- checkout: self
+
+- task: PowerShell@2
+  displayName: 'Validate Repository Files'
+  inputs:
+    targetType: 'inline'
+    script: |
+      Write-Host "Checking repository files..."
+      Get-ChildItem "$(Build.SourcesDirectory)" -Recurse -File
+
+- task: PublishBuildArtifacts@1
+  displayName: 'Publish Build Artifact'
+  inputs:
+    PathtoPublish: '$(Build.SourcesDirectory)'
+    ArtifactName: 'MFTSelfPortal'
+    publishLocation: 'Container'
